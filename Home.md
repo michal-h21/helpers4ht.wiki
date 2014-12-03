@@ -2,9 +2,9 @@
 
 This wiki will contain information not only about `helpers4ht` packages, but also general tips for `tex4ht`.
 
-[[tex4ht_tips]]
+[[tex4ht tips]]
 
-[[helpers4ht_packages]]
+[[helpers4ht packages]]
 
 ## Collaboration
 
