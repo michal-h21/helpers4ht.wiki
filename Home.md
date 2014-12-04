@@ -1,6 +1,11 @@
-# Welcome to the helpers4ht wiki!
+# Welcome to the `helpers4ht` wiki!
+
+`helpers4ht` is a collection of packages for simpler `tex4ht` usage. It solves various problems like
+image handling, conditional package loading, indexing, easier CSS handling, etc. 
 
 This wiki will contain information not only about `helpers4ht` packages, but also general tips for `tex4ht`.
+
+[[tex4ht tutorial]]
 
 [[tex4ht tips]]
 
