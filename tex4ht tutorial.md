@@ -53,4 +53,27 @@ In this tutorial, we will show usage of both `htlatex` and `make4ht`.
 
 ## Simple example 
 
-Lets start with conversion of simple LaTeX file
+Lets start with conversion of simple LaTeX file to html. Let's say we have
+following multilingual LaTeX file:
+
+
+    \documentclass{article}
+    \usepackage[english,czech]{babel}
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \begin{document}
+    Příliš žluťoučký kůň úpěl \textit{ďábelské} ódy.
+    \begin{otherlanguage}{english}
+    	Some text in English
+    \end{otherlanguage}
+    \end{document}
+
+things to notice are use of two languages, Czech is the main document language,
+English is secondary. Note usage of `otherlanguage` environment. It is provided
+by `babel` package and locally switches document languages, so correct 
+hyphenation and other language dependent stuff are used. We could use
+`\selectlanguage` command, but I would like to discourage usage of switching
+commands such is this one or font switching commands like `\bfseries`, for one
+reason: it is impossible to configure them correctly for end element insertion.
+For font switching commands, situation is saved by `tex4ht` command, which 
+inserts formatting instructions for each font change. 
