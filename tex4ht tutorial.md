@@ -1,6 +1,13 @@
 
 `tex4ht` is a system for LaTeX to various output formats conversion. Among these output format are `html`, `odt`, `docbook` or `tei`. Note that not every format is covered in the same depth, best supported are `html` and `odt`, as these formats are most popular conversion target.
 
+You may ask a question: "Why should I use LaTeX? It is not modern, lightweight
+and it is pain to export it to anything except PDF!". I will try to show you
+that this is not entirely true (although I admit that easier tasks than 
+exporting to other formats than PDF from LaTeX exist), that when you understand
+some basics, writing portable LaTeX is no longer a rocket science. 
+
+
 ## System description
 
  What we call `tex4ht`  consists of three basic building
@@ -24,6 +31,8 @@ Most famous script is `htlatex`, which converts LaTeX to `html`, but using
 various options you can convert to any output format supported by `tex4ht`.
 (In practice, you can convert to any format using `tex4ht`, even to formats
 not based on `xml`, everything you have to do is to provide some configurations.Yes, it means a lot of configurations)
+
+## Basic usage
 
 Basic usage of `htlatex` is as follows:
 
@@ -192,4 +201,31 @@ Entities are gone, but other persists. What we see is caused by a bug in
 as we can see. This has easy solution, fortunately. We just need to dive
 into `tex4ht` configuration. Yay!
 
+## Configurations
 
+We already saw that we can use command line options to configure the output.
+For full list of options for `tex4ht.sty`, see a 
+[article on CVR's blog](http://www.cvr.cc/?p=504). These options mainly 
+influence appearance or math, footnotes, tables, etc. Note that these options
+aren't fixed set, anyone can add new options and not all options are supported
+in each output format supported by `tex4ht`. Generally these options work
+with `html` (and `xhtml`) output.
+
+Other option is to use custom config file (`.cfg`). This is a TeX file with some
+basic structure:
+
+     optional stuff like requiring LaTeX packages etc
+     ...
+     \Preamble{xhtml,tex4ht.sty options}
+     ...
+     tex4ht configurations
+     ...
+     \begin{document} 
+     ...
+     more tex4ht configurations
+     ...
+     \EndPreamble
+
+Most important command for configuring is `\Configure`. This command has 
+variable number of arguments, in the simplest form it does have two arguments:
+`\Configure{configname}{insert for a first hook}`. 
