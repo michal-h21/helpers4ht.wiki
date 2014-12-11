@@ -270,5 +270,7 @@ Now we can change our sample to use `hello` package:
 we haven't provided any configurations for `hello` yet, but you can see that
 text `hello world` is in **bold** font anyway. This is the same case as `\textit` which is converted as *italic*. Basic font styles are inserted by `tex4ht` command during extraction of text from `dvi` to a output format. So it is the right time to finally show how to configure both `textit` and `hello` to produce some better tags than they provide by default.
 
+ToDo:
 
+- add link to [tex4ht info](http://michal-h21.github.io/src4ht/tex4ht-info.html#tex4ht-infoch2.html)
 
