@@ -229,3 +229,46 @@ basic structure:
 Most important command for configuring is `\Configure`. This command has 
 variable number of arguments, in the simplest form it does have two arguments:
 `\Configure{configname}{insert for a first hook}`. 
+
+At this place we should talk about hooks. In order to insert html tags, 
+LaTeX macros are redefined and in the definitions special hooks are inserted.
+These hooks are declared with `\NewConfigure{configname}{number of hooks}` in special file named as redefined package name with suffix `.4ht`. These hooks are then seeded in configure files for particular output formats, or in the `.cfg` file.
+
+
+To illustrate that, we can show some simple example. Lets say we have simple package `hello.sty`:
+
+    \ProvidesPackage{hello} 
+    \newcommand\hello{\textbf{hello world}}
+    \endinput
+
+we can provide hooks in file named `hello.4ht`. Say we just want to insert tags at beginning and at end of `\hello` command:
+
+
+    % provide configure for \hello command. we can choose any name
+    % but most convenient is to name hooks after redefined command
+    % we declare two hooks, to be inserted before and after the command
+    \NewConfigure{hello}{2}
+    % now we need to redefine \hello. save it to tmp command
+    \let\tmp:hello\hello
+    % note that `:` can be part of command name in `.4ht` files. 
+    % now insert the hooks. they are named as \a:hook, \b:hook, ..., \h:hook
+    % depending on how many hooks were declared
+    \renewcommand\hello{\a:hello\tmp:hello\b:hello} 
+
+Now we can change our sample to use `hello` package:
+
+    \documentclass{article}
+    \usepackage[english,czech]{babel} 
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc} 
+    \usepackage{hello}
+    \begin{document} Příliš žluťoučký kůň úpěl \textit{ďábelské} ódy.
+    \begin{otherlanguage}{english} Some text in English, \hello
+    \end{otherlanguage} 
+    \end{document}
+
+we haven't provided any configurations for `hello` yet, but you can see that
+text `hello world` is in **bold** font anyway. This is the same case as `\textit` which is converted as *italic*. Basic font styles are inserted by `tex4ht` command during extraction of text from `dvi` to a output format. So it is the right time to finally show how to configure both `textit` and `hello` to produce some better tags than they provide by default.
+
+
+
