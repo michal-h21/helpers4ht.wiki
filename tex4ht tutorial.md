@@ -255,6 +255,8 @@ we can provide hooks in file named `hello.4ht`. Say we just want to insert tags 
     % depending on how many hooks were declared
     \renewcommand\hello{\a:hello\tmp:hello\b:hello} 
 
+because we want to surround contents produced by `\hello` with tags, we need to declare two hooks. This is the most usual case for normal commands which just produce some text. Old contents of macro are saved in temporary macro and then command is redefined to insert hooks and original contents stored in temporary macro.
+
 Now we can change our sample to use `hello` package:
 
     \documentclass{article}
@@ -269,6 +271,8 @@ Now we can change our sample to use `hello` package:
 
 we haven't provided any configurations for `hello` yet, but you can see that
 text `hello world` is in **bold** font anyway. This is the same case as `\textit` which is converted as *italic*. Basic font styles are inserted by `tex4ht` command during extraction of text from `dvi` to a output format. So it is the right time to finally show how to configure both `textit` and `hello` to produce some better tags than they provide by default.
+
+
 
 ToDo:
 
