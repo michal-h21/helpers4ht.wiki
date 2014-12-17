@@ -335,4 +335,28 @@ we may hope, because we haven't talked about one thing:
 
 ### Paragraphs
 
+What if we add some more paragraphs in English to our sample file?
 
+
+    \documentclass{article}
+    \usepackage[english,czech]{babel} 
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc} 
+    \usepackage{hello}
+    \begin{document} Příliš žluťoučký kůň úpěl \textit{ďábelské} ódy.
+    \begin{otherlanguage}{english} Some text in English, \hello
+    \end{otherlanguage} 
+    
+    \begin{otherlanguage}{english} 
+    
+    \textit{What will do} \verb|\textit| at the beginning of paragraph?
+    
+    And also, what about configuration for \verb|otherlanguage| environment?
+    
+    \end{otherlanguage}
+    
+    \end{document}
+
+What if we want to insert elements with `lang` attribute to specify language of text in the `html`. It might be useful from semantic point of view, we can also enable hyphenation in the `css` and it works only when correct languages are marked in the source. 
+
+This exercise will be little bit more difficult
