@@ -272,7 +272,68 @@ Now we can change our sample to use `hello` package:
 we haven't provided any configurations for `hello` yet, but you can see that
 text `hello world` is in **bold** font anyway. This is the same case as `\textit` which is converted as *italic*. Basic font styles are inserted by `tex4ht` command during extraction of text from `dvi` to a output format. So it is the right time to finally show how to configure both `textit` and `hello` to produce some better tags than they provide by default.
 
+Basic structure of a config file has been shown before, so now we will just add basic configurations for `\textit` and `\hello`:
 
+
+    \Preamble{xhtml}
+    \Configure{textit}{\HCode{<span class="textit">}}{\HCode{</span>}}
+    \Configure{hello}{\HCode{<span class="hello">}}{\HCode{</span>}}
+    \Css{.textit{font-style:italic;}}
+    \Css{.hello{font-weight:bold;}}
+    \begin{document}
+    \EndPreamble
+
+For documentation of default configurations, see [tex4ht info](http://michal-h21.github.io/src4ht/tex4ht-info.html), most useful are [LaTeX](http://michal-h21.github.io/src4ht/tex4ht-infose2.html) and [tex4ht](http://michal-h21.github.io/src4ht/tex4ht-infose1.html) sections. Documentation for basic font commands such as `\textit` or `\textbf` is provided in [LaTeX](http://michal-h21.github.io/src4ht/tex4ht-infose2.html) section. We can see that configuration takes two
+parameters, insertion before and after content. 
+Same situation is with `hello` configuration we defined earlier, hooks are 
+inserted before and after the content.
+
+To insert `html` tags, we need to use `\HCode` commands, special characters
+such as `<`,`>` or `&` are escaped otherwise. In our example we insert `span` 
+elements with some `class` attribute to distinguish them. Because these classes
+doesn't have any visual appearance by default, we use `\Css` commands to 
+add some styling. Yes, you need to know both `html` and `css` to effectively 
+configure `tex4ht`!
+
+If we look at `html` output now, we can see that things don't look much better
+than initially:
+
+    <!--l. 6--><p class="noindent" >Příliš žluťoučký kůň úpěl <span class="textit"><span 
+    class="ecti-1000">ď</span><span 
+    class="ecti-1000">ábelsk</span><span 
+    class="ecti-1000">é</span></span> ódy. Some text in English, <span class="hello"><span 
+    class="ecbx-1000">hello world</span></span>
+    </p> 
+
+our new tags were inserted, but unnecessary elements inserted by `tex4ht` 
+processor are still present. Fortunately, we can suppress insertion of these
+elements with `\NoFonts` command, and later enable again with `\EndNoFonts`. 
+We can also use `tex4ht.sty` option `NoFonts`, which will suppress font processing in whole document, but you should use this with caution, as it may
+have some side effects. 
+
+Let's take a look how would out configurations look with `\NoFonts` command:
+
+
+    \Preamble{xhtml}
+    \Configure{textit}{\HCode{<span class="textit">}\NoFonts}
+    {\EndNoFonts\HCode{</span>}}
+    \Configure{hello}{\HCode{<span class="hello">}\NoFonts}
+    {\EndNoFonts\HCode{</span>}}
+    \Css{.textit{font-style:italic;}}
+    \Css{.hello{font-weight:bold;}}
+    \begin{document}
+    \EndPreamble
+
+the output now looks much better:
+
+
+    <!--l. 6--><p class="noindent" >Příliš žluťoučký kůň úpěl <span class="textit">ďábelské</span> ódy. Some text in English, <span class="hello">hello world</span>
+    </p> 
+
+It may seems that we can be happy at this point, but things aren't as easy as
+we may hope, because we haven't talked about one thing:
+
+### Paragraphs
 
 ToDo:
 
