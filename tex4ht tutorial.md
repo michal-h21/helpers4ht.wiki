@@ -335,7 +335,4 @@ we may hope, because we haven't talked about one thing:
 
 ### Paragraphs
 
-ToDo:
-
-- add link to [tex4ht info](http://michal-h21.github.io/src4ht/tex4ht-info.html#tex4ht-infoch2.html)
 
