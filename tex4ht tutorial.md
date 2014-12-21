@@ -1,17 +1,12 @@
+## What is `tex4ht`?
 
-`tex4ht` is a system for LaTeX to various output formats conversion. Among these output format are `html`, `odt`, `docbook` or `tei`. Note that not every format is covered in the same depth, best supported are `html` and `odt`, as these formats are most popular conversion target.
+`tex4ht` is a system which converts LaTeX to various output formats, including `html`, [`xhtml`](http://en.wikipedia.org/wiki/XHTML), [`odt`](http://en.wikipedia.org/wiki/OpenDocument), [`docbook`](http://en.wikipedia.org/wiki/DocBook) or [`tei`](http://en.wikipedia.org/wiki/Text_Encoding_Initiative). `html` and `odt` are the most common and best-supported conversion targets.
 
-You may ask a question: "Why should I use LaTeX? It is not modern, lightweight
-and it is pain to export it to anything except PDF!". I will try to show you
-that this is not entirely true (although I admit that easier tasks than 
-exporting to other formats than PDF from LaTeX exist), that when you understand
-some basics, writing portable LaTeX is no longer a rocket science. 
+`tex4ht` allows authors to use LaTeX input--widely employed for high-quality typography, especially mathematical typography--to produce output in other formats, especially `html` (for web pages) and `xhtml` (for ebooks).
 
+## System Description
 
-## System description
-
- What we call `tex4ht`  consists of three basic building
-blocks and various scripts which tie these blocks together.
+`tex4ht` consists of three basic building blocks and various scripts which tie these blocks together.
 
 1. `tex4ht.sty` - this is a TeX package responsible for inserting configured
 output codes (ie. html tags) into the output `.dvi` file. You don't have to 
