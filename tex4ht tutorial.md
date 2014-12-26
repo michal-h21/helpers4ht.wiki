@@ -2,56 +2,41 @@
 
 `tex4ht` is a system which converts LaTeX to various output formats, including `html`, [`xhtml`](http://en.wikipedia.org/wiki/XHTML), [`odt`](http://en.wikipedia.org/wiki/OpenDocument), [`docbook`](http://en.wikipedia.org/wiki/DocBook) or [`tei`](http://en.wikipedia.org/wiki/Text_Encoding_Initiative). `html` and `odt` are the most common and best-supported conversion targets.
 
-`tex4ht` allows authors to use LaTeX input--widely employed for high-quality typography, especially mathematical typography--to produce output in other formats, especially `html` (for web pages) and `xhtml` (for ebooks).
+`tex4ht` allows authors to use LaTeX input--widely employed for high-quality typography, especially mathematical typography--to produce output in other formats, especially `html` (for web pages) and `xhtml` (for ebooks and other applications).
 
 ## System Description
 
 `tex4ht` consists of three basic building blocks and various scripts which tie these blocks together.
 
-1. `tex4ht.sty` - this is a TeX package responsible for inserting configured
-output codes (ie. html tags) into the output `.dvi` file. You don't have to 
-insert it directly to your document, it is inserted automatically by calling
-scripts.
+1. `tex4ht.sty` is a TeX package which inserts configured
+output codes (i.e., html tags) into TeX's `.dvi` output file. Many documents can be translated to html without users needing to supply tags explicitly, but there are macros to insert html directly into the output if the need arises.
 
-2. `tex4ht` command - this command extracts information stored in the `.dvi`
-file, text, output codes, prepares special file for image conversion and other
-tasks. Note that although whole system is named `tex4ht`, this command cannot
-be executed on `.tex` file, it works only with `.dvi` file 
+2. `tex4ht` is an executable (program), which extracts information stored in the `.dvi` file including text and output codes, and prepares auxiliary files for image conversion and other tasks. Note that although whole system is named `tex4ht`, this command cannot
+be executed on `.tex` file; it works only with `.dvi` file 
 
-3. `t4ht` command - converts images, generates `css` file, run various commands
-requested in the `.tex` file
+3. `t4ht` is a program which converts images, generates `css` file, and runs various commands requested in the `.tex` file
 
-You don't need to call all of these manually, various helper scripts exists. 
-Most famous script is `htlatex`, which converts LaTeX to `html`, but using 
-various options you can convert to any output format supported by `tex4ht`.
-(In practice, you can convert to any format using `tex4ht`, even to formats
-not based on `xml`, everything you have to do is to provide some configurations.Yes, it means a lot of configurations)
+A number of helper shell scripts (commands) exist, so that users do not need to invoke these commands manually.  The best known of these is `htlatex`, which by default converts LaTeX to `html`.  Using different options, you can convert to any output format supported by the `tex4ht` system.
+
+In fact, you can convert to almost any format using `tex4ht`, even to formats not based on `xml`, but to do so involves providing extensive configuration files.
 
 ## Basic usage
 
-Basic usage of `htlatex` is as follows:
+The basic usage of the `htlatex` command (script) is as follows:
 
-     htlatex filename "options for tex4ht.sty" " options for tex4ht" "options for t4ht" "LaTeX options"
+     htlatex filename "options for tex4ht.sty" "options for tex4ht" "options for t4ht" "LaTeX options"
 
-as you can see, you can pass five options to `htlatex`, but only first one,
-the filename is mandatory. Also note that options must be enclosed in quotes
-as they are passed literary into underlying commands.
+As you can see, `htlatex` has five parameters; only first one, the filename, is mandatory. Also note that options must be generally be enclosed in quotes so that they can be passed literally to the underlying commands.
 
-Other calling command is `mk4ht`, which is similar to `htlatex`, but new 
-parameter is used - calling command. Possible calling commands are for example
-`oolatex` for open document format conversion, `dblatex` for docbook, 
-or `teilatex` for TEI. For other possible values, see [calling commands](http://www.tug.org/applications/tex4ht/mn-commands.html#QQ1-9-33) on `tex4ht` website.
+The calling command "driver" is `mk4ht`, which is similar to `htlatex`, but slips in a new first parameter indicating the system to be used. Values for this parameter include `htlatex` which produces the same results as the htlatex script, `oolatex` for Open Document Format conversion, `dblatex` for docbook, 
+or `teilatex` for TEI. The `mk4ht` command is quite general, allowing user-generated configuration files. For further information, see [calling commands](http://www.tug.org/applications/tex4ht/mn-ommands.html#QQ1-9-33) on the `tex4ht` website.
 
-If you want to compile to open document format, you may try this command for
-example:
+As an example, to compile to Open Document Format, you would type this at the commmand prompt:
 
     mk4ht oolatex sample.tex
 
-New option is to use [make4ht](https://github.com/michal-h21/make4ht) simple
-build system for `tex4ht`. Its benefits are possibility to call various commands
-during compilation, like `bibtex`, `biber` or `xindy`, to postprocess output
-files with `Lua` scripts or various commands such as `tidy` or `xslt` processors
-and possibility to specify which command should be used for image conversion.
+A more recent option is to use Michal Hoftich's [make4ht](https://github.com/michal-h21/make4ht)
+build system for `tex4ht`. It allows the user to call various commands during compilation, such as `bibtex`, `biber`, or `xindy`; to postprocess output files with `Lua` scripts or commands such as `tidy` or `xslt` processors; and to specify the command to be used for image conversion.
 
 In this tutorial, we will show usage of both `htlatex` and `make4ht`.
 
