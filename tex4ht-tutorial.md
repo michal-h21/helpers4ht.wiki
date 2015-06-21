@@ -233,7 +233,7 @@ we can provide hooks in file named `hello.4ht`. Say we just want to insert tags 
     % note that `:` can be part of command name in `.4ht` files. 
     % now insert the hooks. they are named as \a:hook, \b:hook, ..., \h:hook
     % depending on how many hooks were declared
-    \renewcommand\hello{\a:hello\tmp:hello\b:hello} 
+    \renewcommand\hello[1]{\a:hello\tmp:hello{#1}\b:hello} 
 
 because we want to surround contents produced by `\hello` with tags, we need to declare two hooks. This is the most usual case for normal commands which just produce some text. Old contents of macro are saved in temporary macro and then command is redefined to insert hooks and original contents stored in temporary macro.
 
