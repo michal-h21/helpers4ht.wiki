@@ -184,7 +184,7 @@ into `tex4ht` configuration. Yay!
 ## Configurations
 
 We already saw that we can use command line options to configure the output.
-For full list of options for `tex4ht.sty`, see a 
+For full list of options for `tex4ht.sty`, see an 
 [article on CVR's blog](http://www.cvr.cc/?p=504). These options mainly 
 influence appearance or math, footnotes, tables, etc. Note that these options
 aren't fixed set, anyone can add new options and not all options are supported
