@@ -1,6 +1,6 @@
 ## What is `tex4ht`?
 
-`tex4ht` is a system which converts LaTeX to various output formats, including `html`, [`xhtml`](http://en.wikipedia.org/wiki/XHTML), [`odt`](http://en.wikipedia.org/wiki/OpenDocument), [`docbook`](http://en.wikipedia.org/wiki/DocBook) or [`tei`](http://en.wikipedia.org/wiki/Text_Encoding_Initiative). `html` and `odt` are the most common and best-supported conversion targets.
+[`tex4ht`](https://www.tug.org/tex4ht/) is a system which converts LaTeX to various output formats, including `html`, [`xhtml`](http://en.wikipedia.org/wiki/XHTML), [`odt`](http://en.wikipedia.org/wiki/OpenDocument), [`docbook`](http://en.wikipedia.org/wiki/DocBook) or [`tei`](http://en.wikipedia.org/wiki/Text_Encoding_Initiative). `html` and `odt` are the most common and best-supported conversion targets.
 
 `tex4ht` allows authors to use LaTeX input--widely employed for high-quality typography, especially mathematical typography--to produce output in other formats, especially `html` (for web pages) and `xhtml` (for ebooks and other applications).
 
