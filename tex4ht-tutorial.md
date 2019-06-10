@@ -29,7 +29,7 @@ The basic usage of the `htlatex` command (script) is as follows:
 As you can see, `htlatex` has five parameters; only first one, the filename, is mandatory. Also note that options must be generally be enclosed in quotes so that they can be passed literally to the underlying commands.
 
 The calling command "driver" is `mk4ht`, which is similar to `htlatex`, but slips in a new first parameter indicating the system to be used. Values for this parameter include `htlatex` which produces the same results as the htlatex script, `oolatex` for Open Document Format conversion, `dblatex` for docbook, 
-or `teilatex` for TEI. The `mk4ht` command is quite general, allowing user-generated configuration files. For further information, see [calling commands](http://www.tug.org/applications/tex4ht/mn-ommands.html#QQ1-9-33) on the `tex4ht` website.
+or `teilatex` for TEI. The `mk4ht` command is quite general, allowing user-generated configuration files. For further information, see [calling commands](https://www.tug.org/applications/tex4ht/mn-commands.html#QQ1-9-33) on the `tex4ht` website.
 
 As an example, to compile to Open Document Format, you would type this at the commmand prompt:
 
